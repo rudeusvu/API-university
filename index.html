@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduNavigator | University Finder</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #f8fafc;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #0f172a;
+        padding-bottom: 50px;
+    }
+
+    main {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        padding: 60px 40px;
+        color: white;
+        text-align: center;
+        border-bottom-left-radius: 30px;
+        border-bottom-right-radius: 30px;
+        box-shadow: 0 10px 30px rgba(79, 70, 229, 0.15);
+    }
+
+    .main-text {
+        font-size: 38px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+    }
+
+    .info-text {
+        color: #e0e7ff;
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    section {
+        display: flex;
+        max-width: 700px;
+        margin: 0 auto;
+        gap: 12px;
+        flex-wrap: wrap;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 10px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+    }
+
+    select,
+    input {
+        padding: 14px 20px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: white;
+        font-size: 15px;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    select {
+        color: #4f46e5;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    input {
+        flex: 1;
+        min-width: 200px;
+        color: #0f172a;
+    }
+
+    input::placeholder {
+        color: #94a3b8;
+    }
+
+    input:focus {
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.4);
+    }
+
+    button {
+        background: #0f172a;
+        color: white;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 14px;
+        font-size: 15px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    button:hover {
+        background: #1e293b;
+        transform: translateY(-1px);
+    }
+
+    .statistics {
+        display: flex;
+        gap: 20px;
+        padding: 40px 30px 20px 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+        flex-wrap: wrap;
+    }
+
+    .container {
+        flex: 1;
+        min-width: 220px;
+        background: white;
+        padding: 20px 25px;
+        border-radius: 16px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        border: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .container h3 {
+        font-size: 32px;
+        color: #4f46e5;
+        font-weight: 700;
+    }
+
+    .container span {
+        color: #64748b;
+        font-size: 14px;
+        font-weight: 500;
+        text-transform: uppercase;
+        margin-top: 4px;
+    }
+
+    .show {
+        max-width: 1200px;
+        margin: 20px auto 0 auto;
+        padding: 0 30px;
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+    .qu {
+        color: #7c3aed;
+        font-weight: 700;
+    }
+
+    .boxes {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px 30px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 25px;
+    }
+
+    .box {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        border: 1px solid #f1f5f9;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .name {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1e293b;
+        line-height: 1.3;
+    }
+
+    .place {
+        color: #64748b;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .degrees {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .degree {
+        background: #f5f3ff;
+        color: #6d28d9;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .quantity {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        color: #475569;
+        font-size: 13px;
+        font-weight: 500;
+        background: #f8fafc;
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .quantity span {
+        display: flex;
+        align-items: center;
+    }
+
+    hr {
+        border: none;
+        height: 1px;
+        background: #f1f5f9;
+    }
+</style>
+
+<body>
+    <main>
+        <h2 class="main-text">EduNavigator</h2>
+        <p class="info-text">Discover your future at top universities across North America</p>
+        <section>
+            <select id="select-country">
+                <option value="USA">USA</option>
+                <option value="Canada">Canada</option>
+            </select>
+            <input type="text" placeholder="Type university name (e.g., Harvard)...">
+            <button>Search</button>
+        </section>
+    </main>
+
+    <div class="statistics">
+        <div class="container">
+            <h3>4,891</h3>
+            <span>Total Available</span>
+        </div>
+        <div class="container">
+            <h3>2</h3>
+            <span>Countries Included</span>
+        </div>
+        <div class="container">
+            <h3 id="result">0</h3>
+            <span>Matches Found</span>
+        </div>
+    </div>
+
+    <h3 class="show"></h3>
+    <div class="boxes"></div>
+
+    <script>
+        const input = document.querySelector('input')
+        const btn = document.querySelector('button')
+        const select = document.querySelector('select')
+        const result = document.getElementById('result')
+        const show = document.querySelector('.show')
+        const API_KEY = 'BTRPyz6xhfo4SiKK67atjAgCSJVGhbyQGLfN6jIS'
+
+        async function getUniversity() {
+            const userUniversity = input.value.trim()
+            if (!userUniversity) return;
+
+            const url = `https://api.api-ninjas.com/v1/university?name=${userUniversity}&country=${select.value}`
+            
+            try {
+                const data = await fetch(url, { headers: { 'X-Api-Key': API_KEY } })
+                const response = await data.json()
+
+                result.textContent = response.length
+                show.innerHTML = `Showing <span class="qu">${response.length} results</span> for "${userUniversity}"`
+
+                const boxes = document.querySelector('.boxes')
+                boxes.innerHTML = ''
+
+                response.forEach(uni => {
+                    const box = document.createElement('div')
+                    box.classList.add('box')
+
+                    const degreesList = uni.degree_types.map(d => `<span class="degree">${d}</span>`).join('')
+
+                    box.innerHTML = `
+                        <p class="name">${uni.name}</p>
+                        <p class="place">📍 ${uni.city || ''}, ${uni.state || ''} · ${uni.country}</p>
+                        <hr>
+                        <div class="degrees">${degreesList || '<span class="degree">General Degrees</span>'}</div>
+                        <div class="quantity">
+                            <span>👥 ${uni.enrollment ? Number(uni.enrollment).toLocaleString() : 'N/A'} students</span>
+                            <span>⚖️ ${uni.student_faculty_ratio || 'N/A'} ratio</span>
+                            <span>💰 ${uni.tuition ? '$' + Number(uni.tuition).toLocaleString() : 'N/A'} / yr</span>
+                        </div>
+                    `
+                    boxes.appendChild(box)
+                })
+            } catch (error) {
+                console.error(error)
+                show.innerHTML = `<span style="color:red;">Failed to retrieve data. Please try again.</span>`
+            }
+        }
+
+        btn.addEventListener('click', getUniversity)
+        
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') getUniversity()
+        })
+    </script>
+</body>
+
+</html>
